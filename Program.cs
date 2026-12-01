@@ -62,3 +62,22 @@ foreach (string category in wordsAndClasses.Keys)
 
     Console.WriteLine();
 }
+
+//Create new files.
+StreamWriter writer1 =
+    new StreamWriter("generated.story1.txt");
+    StreamWriter writer2 =
+    new StreamWriter("generated.story2.txt");
+
+Random rand = new Random();
+foreach (string text in words1)
+{
+    if (text.Contains("::"))
+    {
+        if (text.Contains("::"))
+        {
+            string[] parts = text.Split("::");
+            string category = parts[1];
+        }
+    }
+}
