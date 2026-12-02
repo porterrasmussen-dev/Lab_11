@@ -12,3 +12,4 @@
 /Users/porter.rasmussen/mycoderepositories/Lab_11/obj/Debug/net10.0/Lab_11.pdb
 /Users/porter.rasmussen/mycoderepositories/Lab_11/obj/Debug/net10.0/Lab_11.genruntimeconfig.cache
 /Users/porter.rasmussen/mycoderepositories/Lab_11/obj/Debug/net10.0/ref/Lab_11.dll
+/Users/porter.rasmussen/mycoderepositories/Lab_11/obj/Debug/net10.0/Lab_11.sourcelink.json

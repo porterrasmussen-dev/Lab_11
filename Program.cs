@@ -50,7 +50,7 @@ foreach (string text in words2)
     }
 }
 
-//Check for all of the story info
+/*Check for all of the story info. This will write out all of the various types of words and what words fit each category.
 foreach (string category in wordsAndClasses.Keys)
 {
     Console.WriteLine(category + ":");
@@ -61,23 +61,57 @@ foreach (string category in wordsAndClasses.Keys)
     }
 
     Console.WriteLine();
-}
+}*/
 
 //Create new files.
-StreamWriter writer1 =
-    new StreamWriter("generated.story1.txt");
-    StreamWriter writer2 =
-    new StreamWriter("generated.story2.txt");
+StreamWriter writer1 = new StreamWriter("generated.story1.txt");
+StreamWriter writer2 = new StreamWriter("generated.story2.txt");
+
 
 Random rand = new Random();
+
+Console.WriteLine();
+Console.WriteLine("First story:");
 foreach (string text in words1)
 {
     if (text.Contains("::"))
     {
-        if (text.Contains("::"))
-        {
-            string[] parts = text.Split("::");
-            string category = parts[1];
-        }
+        string[] parts = text.Split("::");
+        string category = parts[1];
+        List<string> wordsInCategory = wordsAndClasses[category];
+        int randomIndex = rand.Next(wordsInCategory.Count);
+        string newWord = wordsInCategory[randomIndex];
+        writer1.Write($"{newWord} ");
+        Console.Write($"{newWord} ");
+    }
+    else 
+    {
+        Console.Write($"{text} ");
+        writer1.Write($"{text} ");
     }
 }
+writer1.Close();
+
+Console.WriteLine();
+Console.WriteLine();
+Console.WriteLine("Second story:");
+Console.WriteLine();
+foreach (string text in words2)
+{
+    if (text.Contains("::"))
+    {
+        string[] parts = text.Split("::");
+        string category = parts[1];
+        List<string> wordsInCategory = wordsAndClasses[category];
+        int randomIndex = rand.Next(wordsInCategory.Count);
+        string newWord = wordsInCategory[randomIndex];
+        Console.Write($"{newWord} ");
+        writer2.Write($"{newWord} ");
+    }
+    else 
+    {
+        Console.Write($"{text} ");
+        writer2.Write($"{text} ");
+    }
+}
+writer2.Close();
